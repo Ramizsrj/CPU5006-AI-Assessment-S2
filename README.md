@@ -8,15 +8,27 @@ how much of the usual score comes from copied rows and how much from knowing the
 
 ## Run it
 
-    pip install -r requirements.txt
-    python describe.py      # facts about the data
-    python experiment.py    # trains the models (about an hour on two cores)
-    python analyse.py       # tables, with 95% intervals
-    python mechanism.py     # who gains from copies; expected against actual totals
-    python open_bookings.py # totals for bookings still open when a window begins
-    python figures.py       # the figures
+You need Python 3.12 or later.
 
-Python 3.11 or later. All random choices use fixed seeds.
+On Windows: click Code, then Download ZIP. Right-click the ZIP and choose Extract All.
+Open the extracted folder that contains `README.md`, click the address bar, type `cmd`
+and press Enter. Then run these lines one at a time:
+
+    py -m venv venv
+    venv\Scripts\python -m pip install -r requirements.txt
+    venv\Scripts\python describe.py
+    venv\Scripts\python experiment.py
+    venv\Scripts\python analyse.py
+    venv\Scripts\python mechanism.py
+    venv\Scripts\python open_bookings.py
+    venv\Scripts\python figures.py
+
+On Mac or Linux, use `python3 -m venv venv` and then `venv/bin/python` in place of
+`venv\Scripts\python`.
+
+`experiment.py` takes about an hour on two cores. It must finish before the four scripts
+after it, because they read the score files it saves. `describe.py` works on its own.
+The scripts write over the files in `results/` and `figures/`. All random choices use fixed seeds.
 
 ## Files
 
@@ -41,5 +53,5 @@ combined file published by the TidyTuesday project
 
 ## Use of AI tools
 
-An AI assistant (Claude, Anthropic) helped to plan the experiment, write and comment this code
-and check the results.
+Claude (Anthropic, https://claude.ai) chose and planned the experiment, wrote all the code and
+checked the results.

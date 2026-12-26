@@ -5,13 +5,16 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 METHODS = ["random", "twin", "date", "forward"]
 LABEL = {"random": "Random", "twin": "Copies\nblocked", "date": "Days\nblocked", "forward": "Forward"}
 COLOUR = {"LR": "#2a78d6", "RF": "#c2571a"}
 NAME = {"LR": "Logistic regression", "RF": "Random forest"}
 INK, MUTED, GRID = "#222222", "#666666", "#e3e3e3"
-plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 9, "axes.edgecolor": "#999999",
+FONTS = {f.name for f in font_manager.fontManager.ttflist}
+FONT = next(f for f in ("Liberation Sans", "Arial", "DejaVu Sans") if f in FONTS)
+plt.rcParams.update({"font.family": FONT, "font.size": 9, "axes.edgecolor": "#999999",
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "text.color": INK,
                      "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 300})
 
@@ -25,7 +28,7 @@ def design():
             "date": ("Days blocked", "whole days share a fold"),
             "forward": ("Forward", "past arrivals only")}
     ax.text(47, 4.45, "Arrivals before the window", ha="center", color=MUTED)
-    ax.text(84, 4.45, "Window quarter", ha="center", color=MUTED)
+    ax.text(84, 4.45, "Test window", ha="center", color=MUTED)
     rng = np.random.default_rng(3)
     for i, m in enumerate(METHODS):
         y = 3.2 - i
