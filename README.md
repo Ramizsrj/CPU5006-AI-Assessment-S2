@@ -53,5 +53,5 @@ combined file published by the TidyTuesday project
 
 ## Use of AI tools
 
-Claude (Anthropic, https://claude.ai) chose and planned the experiment, wrote all the code and
-checked the results.
+Claude (Anthropic, https://claude.ai) chose and planned the experiment, wrote all the code, found
+the sources, drafted the paper's text and checked the results.

@@ -99,4 +99,7 @@ if __name__ == "__main__":
         meth = METHODS if n == "main" else ["random", "twin", "forward"]
         d, m, t = ladder(n, meth)
         if n == "main":
+            rate = m[m.method == "forward"].groupby("window").rate.first()
+            print("Brier score of a constant forecast at each window's own rate:",
+                  round((rate * (1 - rate)).mean(), 3))
             print(m.pivot_table(index=["window", "n", "rate"], columns=["model", "method"], values="auc", sort=False).round(3).to_string())
