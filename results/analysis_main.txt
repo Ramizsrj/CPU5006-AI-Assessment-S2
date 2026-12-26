@@ -1,0 +1,45 @@
+
+== main 
+ model       kind            what  value            ci95
+   LR      level          random 0.7966  [0.787, 0.806]
+   LR      level            twin 0.7910  [0.781, 0.801]
+   LR      level            date 0.7894  [0.778, 0.801]
+   LR      level         forward 0.7827  [0.771, 0.795]
+   LR       drop random->forward 0.0140  [0.009, 0.019]
+   LR       drop    random->twin 0.0056  [0.003, 0.008]
+   LR       drop      twin->date 0.0017 [-0.000, 0.005]
+   LR       drop   date->forward 0.0067  [0.005, 0.008]
+   RF      level          random 0.8493  [0.841, 0.856]
+   RF      level            twin 0.8173  [0.808, 0.825]
+   RF      level            date 0.8096  [0.799, 0.819]
+   RF      level         forward 0.7950  [0.783, 0.805]
+   RF       drop random->forward 0.0543  [0.046, 0.063]
+   RF       drop    random->twin 0.0320  [0.028, 0.037]
+   RF       drop      twin->date 0.0077  [0.002, 0.015]
+   RF       drop   date->forward 0.0146  [0.012, 0.017]
+RF-LR        gap          random 0.0527  [0.046, 0.059]
+RF-LR        gap            twin 0.0263  [0.019, 0.033]
+RF-LR        gap            date 0.0202  [0.014, 0.026]
+RF-LR        gap         forward 0.0123  [0.006, 0.018]
+RF-LR extra drop random->forward 0.0403  [0.035, 0.046]
+RF-LR extra drop    random->twin 0.0264  [0.022, 0.031]
+RF-LR extra drop      twin->date 0.0061  [0.002, 0.011]
+RF-LR extra drop   date->forward 0.0079  [0.006, 0.011]
+                 auc  pr_auc  brier  accuracy     f1    mcc  mean_score   rate  auc_new_bookings  share_new
+model method                                                                                               
+LR    random   0.797   0.730  0.170     0.736  0.599  0.416       0.367  0.376             0.751      0.347
+      twin     0.791   0.719  0.173     0.730  0.591  0.403       0.366  0.376             0.750      0.347
+      date     0.789   0.716  0.173     0.730  0.589  0.403       0.365  0.376             0.750      0.347
+      forward  0.783   0.707  0.178     0.720  0.556  0.383       0.351  0.376             0.746      0.347
+RF    random   0.849   0.800  0.150     0.773  0.624  0.502       0.364  0.376             0.798      0.347
+      twin     0.817   0.757  0.164     0.746  0.564  0.436       0.352  0.376             0.774      0.347
+      date     0.810   0.746  0.168     0.738  0.538  0.420       0.349  0.376             0.769      0.347
+      forward  0.795   0.727  0.176     0.725  0.489  0.390       0.332  0.376             0.757      0.347
+model                             LR                           RF                      
+method                        random   twin   date forward random   twin   date forward
+window       n       rate                                                              
+2016 Q3      15006.0 0.355924  0.775  0.773  0.773   0.764  0.824  0.789  0.787   0.755
+2016 Q4      14476.0 0.382910  0.826  0.815  0.807   0.801  0.883  0.849  0.824   0.811
+2017 Q1      12789.0 0.334506  0.825  0.816  0.816   0.806  0.872  0.833  0.828   0.817
+2017 Q2      17597.0 0.435188  0.820  0.817  0.818   0.815  0.867  0.833  0.832   0.821
+2017 Jul-Aug 10233.0 0.371152  0.737  0.734  0.733   0.727  0.800  0.782  0.777   0.770

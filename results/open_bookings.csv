@@ -1,0 +1,13 @@
+method,model,state,n,actual,expected,error_pct
+forward,LR,booked after start,24256,5588,5073.524,-9.206801614508764
+forward,LR,cancelled before start,16781,16781,9807.3,-41.55711933324891
+forward,LR,open at start,29064,4249,9917.094,133.39829959990587
+forward,RF,booked after start,24256,5588,5341.5024,-4.411194677769325
+forward,RF,cancelled before start,16781,16781,9083.01,-45.87325090504142
+forward,RF,open at start,29064,4249,9000.72,111.83148332695927
+random,LR,booked after start,24256,5588,5338.654,-4.462172358737471
+random,LR,cancelled before start,16781,16781,10333.03,-38.42422815423694
+random,LR,open at start,29064,4249,10299.427,142.39648759266888
+random,RF,booked after start,24256,5588,5825.096,4.242952602116135
+random,RF,cancelled before start,16781,16781,10797.582,-35.65590828168762
+random,RF,open at start,29064,4249,9126.351,114.78819924541068

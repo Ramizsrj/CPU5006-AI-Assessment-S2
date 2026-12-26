@@ -1,0 +1,14 @@
+
+== full_depth_forest 
+ model  kind            what  value           ci95
+   RF level          random 0.8684 [0.861, 0.875]
+   RF level            twin 0.8069 [0.797, 0.816]
+   RF level         forward 0.7795 [0.770, 0.788]
+   RF  drop random->forward 0.0888 [0.081, 0.097]
+   RF  drop    random->twin 0.0615 [0.056, 0.068]
+   RF  drop   twin->forward 0.0273 [0.020, 0.035]
+                 auc  pr_auc  brier  accuracy     f1    mcc  mean_score   rate  auc_new_bookings  share_new
+model method                                                                                               
+RF    random   0.868   0.829  0.136     0.797  0.704  0.555       0.375  0.376             0.809      0.347
+      twin     0.807   0.734  0.168     0.749  0.616  0.443       0.350  0.376             0.759      0.347
+      forward  0.780   0.693  0.185     0.711  0.481  0.352       0.312  0.376             0.736      0.347

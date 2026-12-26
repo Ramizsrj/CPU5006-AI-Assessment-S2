@@ -1,0 +1,29 @@
+
+== copies_removed 
+ model       kind            what  value            ci95
+   LR      level          random 0.7528  [0.747, 0.759]
+   LR      level            twin 0.7522  [0.746, 0.758]
+   LR      level         forward 0.7454  [0.739, 0.752]
+   LR       drop random->forward 0.0074  [0.006, 0.010]
+   LR       drop    random->twin 0.0005 [-0.000, 0.002]
+   LR       drop   twin->forward 0.0069  [0.006, 0.008]
+   RF      level          random 0.7747  [0.769, 0.780]
+   RF      level            twin 0.7733  [0.768, 0.779]
+   RF      level         forward 0.7508  [0.745, 0.757]
+   RF       drop random->forward 0.0240  [0.021, 0.027]
+   RF       drop    random->twin 0.0014  [0.000, 0.003]
+   RF       drop   twin->forward 0.0226  [0.020, 0.025]
+RF-LR        gap          random 0.0220  [0.019, 0.025]
+RF-LR        gap            twin 0.0211  [0.018, 0.024]
+RF-LR        gap         forward 0.0054  [0.002, 0.009]
+RF-LR extra drop random->forward 0.0166  [0.014, 0.019]
+RF-LR extra drop    random->twin 0.0009 [-0.001, 0.002]
+RF-LR extra drop   twin->forward 0.0157  [0.013, 0.018]
+                 auc  pr_auc  brier  accuracy     f1    mcc  mean_score   rate  auc_new_bookings  share_new
+model method                                                                                               
+LR    random   0.753   0.551  0.177     0.724  0.400  0.269       0.295  0.307             0.743      0.403
+      twin     0.752   0.549  0.177     0.723  0.398  0.264       0.296  0.307             0.743      0.403
+      forward  0.745   0.530  0.181     0.715  0.334  0.217       0.278  0.307             0.741      0.403
+RF    random   0.775   0.593  0.171     0.733  0.365  0.282       0.292  0.307             0.765      0.403
+      twin     0.773   0.592  0.172     0.732  0.366  0.280       0.292  0.307             0.764      0.403
+      forward  0.751   0.547  0.180     0.709  0.234  0.186       0.274  0.307             0.752      0.403

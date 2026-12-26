@@ -1,0 +1,35 @@
+AUC within bookings that have a copy, and those that do not
+ method          random   twin   date  forward
+has_copy model                               
+False    LR      0.747  0.747  0.747    0.741
+         RF      0.770  0.769  0.763    0.748
+True     LR      0.847  0.834  0.831    0.823
+         RF      0.940  0.877  0.870    0.852
+Expected against actual cancellations
+           window model   method      n  actual     expected  error_pct
+0        2016 Q3    LR   random  15006    5341  5336.500000       -0.1
+1        2016 Q3    LR  forward  15006    5341  5382.600098        0.8
+2        2016 Q3    RF   random  15006    5341  5262.899902       -1.5
+3        2016 Q3    RF  forward  15006    5341  5128.500000       -4.0
+4        2016 Q4    LR   random  14476    5543  5084.700195       -8.3
+5        2016 Q4    LR  forward  14476    5543  4129.899902      -25.5
+6        2016 Q4    RF   random  14476    5543  5294.399902       -4.5
+7        2016 Q4    RF  forward  14476    5543  4299.899902      -22.4
+8        2017 Q1    LR   random  12789    4278  4254.700195       -0.5
+9        2017 Q1    LR  forward  12789    4278  4204.700195       -1.7
+10       2017 Q1    RF   random  12789    4278  4200.500000       -1.8
+11       2017 Q1    RF  forward  12789    4278  3770.899902      -11.9
+12       2017 Q2    LR   random  17597    7658  7540.500000       -1.5
+13       2017 Q2    LR  forward  17597    7658  7361.600098       -3.9
+14       2017 Q2    RF   random  17597    7658  7319.200195       -4.4
+15       2017 Q2    RF  forward  17597    7658  6665.200195      -13.0
+16  2017 Jul-Aug    LR   random  10233    3798  3754.699951       -1.1
+17  2017 Jul-Aug    LR  forward  10233    3798  3719.100098       -2.1
+18  2017 Jul-Aug    RF   random  10233    3798  3672.000000       -3.3
+19  2017 Jul-Aug    RF  forward  10233    3798  3560.800049       -6.2
+               actual      expected
+model method                       
+LR    forward   26618  24797.917969
+      random    26618  25971.111328
+RF    forward   26618  23425.230469
+      random    26618  25749.029297

@@ -1,0 +1,25 @@
+validation,model,setting,auc
+forward,LR,C=0.01,0.7857046037673021
+forward,LR,C=0.1,0.7934473359510703
+forward,LR,C=1,0.7905133165047677
+forward,LR,C=10,0.7873306336851392
+forward,RF,"leaf=1, features=sqrt",0.8044067476456945
+forward,RF,"leaf=1, features=0.3",0.8048616456752359
+forward,RF,"leaf=5, features=sqrt",0.8188204494338164
+forward,RF,"leaf=5, features=0.3",0.8104498487436176
+forward,RF,"leaf=20, features=sqrt",0.8127582053582139
+forward,RF,"leaf=20, features=0.3",0.8141191229410373
+forward,RF,"leaf=50, features=sqrt",0.8027930564838788
+forward,RF,"leaf=50, features=0.3",0.8117415683688599
+random,LR,C=0.01,0.8459772317529691
+random,LR,C=0.1,0.8594068903437505
+random,LR,C=1,0.8625739831436243
+random,LR,C=10,0.8628745685981752
+random,RF,"leaf=1, features=sqrt",0.9295549423310945
+random,RF,"leaf=1, features=0.3",0.9302026997790058
+random,RF,"leaf=5, features=sqrt",0.9144420893277414
+random,RF,"leaf=5, features=0.3",0.9235364531170411
+random,RF,"leaf=20, features=sqrt",0.8943064106525201
+random,RF,"leaf=20, features=0.3",0.9086822675813002
+random,RF,"leaf=50, features=sqrt",0.8780913504947649
+random,RF,"leaf=50, features=0.3",0.8938471851659355
